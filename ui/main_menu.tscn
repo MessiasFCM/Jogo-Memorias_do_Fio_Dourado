@@ -1,0 +1,195 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/ui/panorama.png" id="2_panorama"]
+[ext_resource type="PackedScene" path="res://fx/floating_lanterns.tscn" id="3_lanterns"]
+[ext_resource type="Texture2D" path="res://assets/ui/logo.png" id="4_logo"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/marcela_frames.tres" id="5_frames"]
+[ext_resource type="PackedScene" path="res://fx/golden_sparks.tscn" id="6_sparks"]
+[ext_resource type="Script" path="res://ui/story_button.gd" id="7_button"]
+[ext_resource type="Environment" path="res://fx/night_environment.tres" id="8_env"]
+
+[sub_resource type="Gradient" id="Gradient_glow"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.4, 0.65, 0.85)
+colors = PackedColorArray(1, 0.83, 0.42, 0.26, 1, 0.83, 0.42, 0.15, 1, 0.83, 0.42, 0.07, 1, 0.83, 0.42, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_glow"]
+gradient = SubResource("Gradient_glow")
+width = 112
+height = 112
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("8_env")
+
+[node name="Panorama" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 960.0
+offset_bottom = 270.0
+mouse_filter = 2
+texture = ExtResource("2_panorama")
+
+[node name="FloatingLanterns" parent="." instance=ExtResource("3_lanterns")]
+position = Vector2(240, 285)
+
+[node name="Logo" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 12.0
+offset_right = 389.0
+offset_bottom = 74.0
+mouse_filter = 2
+texture = ExtResource("4_logo")
+
+[node name="Splash" type="Label" parent="."]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 62.0
+offset_right = 460.0
+offset_bottom = 72.0
+rotation = -0.33
+pivot_offset = Vector2(80, 5)
+theme_override_colors/font_color = Color(1, 1, 0.33, 1)
+theme_override_colors/font_shadow_color = Color(0.25, 0.25, 0.08, 1)
+text = "Feito com amor!"
+horizontal_alignment = 1
+
+[node name="Pedestal" type="Node2D" parent="."]
+position = Vector2(70, 226)
+
+[node name="Marcela" type="Node2D" parent="."]
+position = Vector2(70, 216)
+
+[node name="Glow" type="Sprite2D" parent="Marcela"]
+position = Vector2(0, -36)
+texture = SubResource("GradientTexture2D_glow")
+
+[node name="Sparks" parent="Marcela" instance=ExtResource("6_sparks")]
+position = Vector2(0, -30)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Marcela"]
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("5_frames")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -17)
+
+[node name="Main" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 98.0
+offset_right = 340.0
+offset_bottom = 206.0
+theme_override_constants/separation = 4
+
+[node name="Play" type="Button" parent="Main"]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+text = "Jogar"
+script = ExtResource("7_button")
+
+[node name="Credits" type="Button" parent="Main"]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+text = "Créditos"
+script = ExtResource("7_button")
+
+[node name="Spacer" type="Control" parent="Main"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Row" type="HBoxContainer" parent="Main"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Options" type="Button" parent="Main/Row"]
+custom_minimum_size = Vector2(98, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Opções..."
+script = ExtResource("7_button")
+
+[node name="Quit" type="Button" parent="Main/Row"]
+custom_minimum_size = Vector2(98, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sair do jogo"
+script = ExtResource("7_button")
+
+[node name="Credits" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Back" type="Button" parent="Credits"]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 0
+offset_left = 140.0
+offset_top = 170.0
+offset_right = 340.0
+offset_bottom = 190.0
+text = "Voltar"
+script = ExtResource("7_button")
+
+[node name="Options" type="VBoxContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 140.0
+offset_top = 114.0
+offset_right = 340.0
+offset_bottom = 206.0
+theme_override_constants/separation = 4
+
+[node name="Fullscreen" type="Button" parent="Options"]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+text = "Tela cheia: Não"
+script = ExtResource("7_button")
+
+[node name="Music" type="Button" parent="Options"]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+text = "Música: 30%"
+script = ExtResource("7_button")
+
+[node name="Erase" type="Button" parent="Options"]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+text = "Apagar progresso"
+script = ExtResource("7_button")
+
+[node name="Back" type="Button" parent="Options"]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+text = "Voltar"
+script = ExtResource("7_button")
+
+[node name="Texts" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Chime" type="AudioStreamPlayer" parent="."]
+volume_db = -12.0

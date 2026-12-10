@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://rooms/base_memory_room.gd" id="1_script"]
+[ext_resource type="Environment" path="res://fx/night_environment.tres" id="2_env"]
+[ext_resource type="PackedScene" path="res://fx/night_sky.tscn" id="3_sky"]
+[ext_resource type="Script" path="res://world/iso_room.gd" id="4_iso_room"]
+[ext_resource type="Material" path="res://fx/unshaded_material.tres" id="5_unshaded"]
+[ext_resource type="Texture2D" path="res://fx/soft_glow_texture.tres" id="6_glow"]
+[ext_resource type="PackedScene" path="res://fx/golden_sparks.tscn" id="7_sparks"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="8_player"]
+[ext_resource type="PackedScene" path="res://ui/memory_modal.tscn" id="9_modal"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_portal"]
+radius = 8.0
+
+[node name="BaseMemoryRoom" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_env")
+
+[node name="NightSky" parent="." instance=ExtResource("3_sky")]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.6, 0.54, 0.82, 1)
+
+[node name="Room" type="Node2D" parent="."]
+script = ExtResource("4_iso_room")
+size = Vector2(192, 192)
+floor_style = 2
+floor_a = Color(0.42, 0.27, 0.2, 1)
+floor_b = Color(0.46, 0.3, 0.22, 1)
+floor_line = Color(0.24, 0.15, 0.11, 1)
+wall_left = Color(0.36, 0.25, 0.4, 1)
+wall_right = Color(0.43, 0.3, 0.47, 1)
+
+[node name="Entities" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Memories" type="Node2D" parent="Entities"]
+y_sort_enabled = true
+
+[node name="ExitPortal" type="Area2D" parent="Entities"]
+unique_name_in_owner = true
+position = Vector2(0, 160)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="PortalVisual" type="Node2D" parent="Entities/ExitPortal"]
+unique_name_in_owner = true
+modulate = Color(0.5, 0.48, 0.65, 0.6)
+material = ExtResource("5_unshaded")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Entities/ExitPortal"]
+shape = SubResource("CircleShape2D_portal")
+
+[node name="PortalLight" type="PointLight2D" parent="Entities/ExitPortal"]
+unique_name_in_owner = true
+color = Color(1, 0.8, 0.45, 1)
+energy = 0.1
+texture = ExtResource("6_glow")
+texture_scale = 0.8
+
+[node name="PortalSparks" parent="Entities/ExitPortal" instance=ExtResource("7_sparks")]
+unique_name_in_owner = true
+emitting = false
+
+[node name="Player" parent="Entities" instance=ExtResource("8_player")]
+position = Vector2(-40, 120)
+
+[node name="MemoryModal" parent="." instance=ExtResource("9_modal")]
+unique_name_in_owner = true
+
+[node name="Hud" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="HudLabel" type="Label" parent="Hud"]
+unique_name_in_owner = true
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 240.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(1, 0.827, 0.42, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1

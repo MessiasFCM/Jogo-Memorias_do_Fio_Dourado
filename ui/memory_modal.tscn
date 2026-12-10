@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/memory_modal.gd" id="1_script"]
+[ext_resource type="Script" path="res://ui/story_button.gd" id="2_button"]
+
+[node name="MemoryModal" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.02, 0.1, 0.7)
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/Center"]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+
+[node name="Layout" type="HBoxContainer" parent="Root/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PhotoFrame" type="PanelContainer" parent="Root/Center/Panel/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"PhotoFrame"
+
+[node name="Photo" type="TextureRect" parent="Root/Center/Panel/Layout/PhotoFrame"]
+unique_name_in_owner = true
+texture_filter = 4
+custom_minimum_size = Vector2(208, 117)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TextColumn" type="VBoxContainer" parent="Root/Center/Panel/Layout"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Root/Center/Panel/Layout/TextColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Título da memória"
+autowrap_mode = 3
+
+[node name="Date" type="Label" parent="Root/Center/Panel/Layout/TextColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"DateLabel"
+text = "01 de janeiro de 2020"
+
+[node name="Divider" type="HSeparator" parent="Root/Center/Panel/Layout/TextColumn"]
+layout_mode = 2
+
+[node name="Body" type="RichTextLabel" parent="Root/Center/Panel/Layout/TextColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Texto da página."
+
+[node name="QuizBox" type="VBoxContainer" parent="Root/Center/Panel/Layout/TextColumn"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="Question" type="Label" parent="Root/Center/Panel/Layout/TextColumn/QuizBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Pergunta?"
+autowrap_mode = 3
+
+[node name="Options" type="VBoxContainer" parent="Root/Center/Panel/Layout/TextColumn/QuizBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Feedback" type="Label" parent="Root/Center/Panel/Layout/TextColumn/QuizBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.827, 0.42, 1)
+autowrap_mode = 3
+
+[node name="Footer" type="HBoxContainer" parent="Root/Center/Panel/Layout/TextColumn"]
+layout_mode = 2
+alignment = 2
+
+[node name="PageLabel" type="Label" parent="Root/Center/Panel/Layout/TextColumn/Footer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"DateLabel"
+text = "1 / 2"
+vertical_alignment = 1
+
+[node name="ContinueButton" type="Button" parent="Root/Center/Panel/Layout/TextColumn/Footer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 18)
+layout_mode = 2
+text = "Continuar"
+script = ExtResource("2_button")

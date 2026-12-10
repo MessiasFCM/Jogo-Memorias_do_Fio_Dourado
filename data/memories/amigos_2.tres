@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MemoryItemData" format=3]
+
+[ext_resource type="Script" path="res://data/memory_item_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://fotos/Amigos2.jpeg" id="2_photo"]
+
+[resource]
+script = ExtResource("1_script")
+title = "A turma toda"
+date_text = ""
+pages = PackedStringArray("(Texto desta memória: me manda que eu coloco aqui.)", "(Pode ter quantas páginas quiser.)")
+photo = ExtResource("2_photo")
+is_required = true

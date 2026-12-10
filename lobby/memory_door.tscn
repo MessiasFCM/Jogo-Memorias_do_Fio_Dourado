@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lobby/memory_door.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://fx/soft_glow_texture.tres" id="2_glow"]
+[ext_resource type="PackedScene" path="res://fx/golden_sparks.tscn" id="3_sparks"]
+
+[node name="MemoryDoor" type="Area2D"]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_script")
+
+[node name="DoorLight" type="PointLight2D" parent="."]
+position = Vector2(-22, 0)
+color = Color(1, 0.78, 0.42, 1)
+texture = ExtResource("2_glow")
+texture_scale = 0.9
+
+[node name="Sparks" parent="." instance=ExtResource("3_sparks")]
+position = Vector2(-22, -8)
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(-36, 18)

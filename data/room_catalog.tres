@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="RoomCatalog" format=3]
+
+[ext_resource type="Script" path="res://data/room_catalog.gd" id="1_script"]
+[ext_resource type="Script" path="res://data/room_data.gd" id="2_room_data"]
+[ext_resource type="Resource" path="res://data/rooms/prologo.tres" id="3_prologo"]
+[ext_resource type="Resource" path="res://data/rooms/itaoca.tres" id="4_itaoca"]
+[ext_resource type="Resource" path="res://data/rooms/amigos.tres" id="5_amigos"]
+[ext_resource type="Resource" path="res://data/rooms/la_grano.tres" id="6_la_grano"]
+[ext_resource type="Resource" path="res://data/rooms/pedido.tres" id="7_pedido"]
+[ext_resource type="Resource" path="res://data/rooms/itaoca_fotos.tres" id="8_itaoca_fotos"]
+[ext_resource type="Resource" path="res://data/rooms/futuro.tres" id="9_futuro"]
+
+[resource]
+script = ExtResource("1_script")
+rooms = Array[ExtResource("2_room_data")]([ExtResource("3_prologo"), ExtResource("4_itaoca"), ExtResource("5_amigos"), ExtResource("6_la_grano"), ExtResource("7_pedido"), ExtResource("8_itaoca_fotos"), ExtResource("9_futuro")])

@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://story/story_chapter.gd" id="1_chapter"]
+[ext_resource type="Environment" path="res://fx/night_environment.tres" id="2_env"]
+[ext_resource type="Script" path="res://world/iso_room.gd" id="3_iso_room"]
+[ext_resource type="Script" path="res://world/prop.gd" id="4_prop"]
+[ext_resource type="PackedScene" path="res://story/messias.tscn" id="5_messias"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="6_player"]
+[ext_resource type="Script" path="res://story/story_step.gd" id="7_step"]
+[ext_resource type="PackedScene" path="res://fx/hearts.tscn" id="8_hearts"]
+
+[sub_resource type="Gradient" id="Gradient_sunset"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.16, 0.12, 0.36, 1, 0.72, 0.36, 0.44, 1, 1, 0.66, 0.42, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sunset"]
+gradient = SubResource("Gradient_sunset")
+width = 8
+height = 128
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[node name="Itaoca" type="Node2D"]
+script = ExtResource("1_chapter")
+intro_lines = PackedStringArray("22 de julho de 2026. Viagem a Itaoca.", "(Seu texto: o começo da viagem.)", "Dica: siga o Messias por cada momento.")
+outro_lines = PackedStringArray("Fim da viagem.", "(Seu texto de transição para o parque das memórias.)")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_env")
+
+[node name="Sky" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Gradient" type="TextureRect" parent="Sky"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_sunset")
+expand_mode = 1
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.95, 0.82, 0.84, 1)
+
+[node name="Beach" type="Node2D" parent="."]
+script = ExtResource("3_iso_room")
+size = Vector2(320, 320)
+floor_style = 4
+floor_a = Color(0.86, 0.74, 0.52, 1)
+floor_b = Color(0.9, 0.79, 0.58, 1)
+floor_line = Color(0.66, 0.54, 0.36, 1)
+walls = false
+
+[node name="Sea" type="Area2D" parent="."]
+position = Vector2(210, 105)
+script = ExtResource("4_prop")
+kind = 15
+size = Vector2(110, 320)
+
+[node name="Entities" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Bus" type="Area2D" parent="Entities"]
+position = Vector2(30, 55)
+script = ExtResource("4_prop")
+kind = 11
+
+[node name="Palm1" type="Area2D" parent="Entities"]
+position = Vector2(-130, 85)
+script = ExtResource("4_prop")
+kind = 1
+
+[node name="Palm2" type="Area2D" parent="Entities"]
+position = Vector2(130, 85)
+script = ExtResource("4_prop")
+kind = 1
+
+[node name="Palm3" type="Area2D" parent="Entities"]
+position = Vector2(-120, 240)
+script = ExtResource("4_prop")
+kind = 1
+
+[node name="Palm4" type="Area2D" parent="Entities"]
+position = Vector2(-60, 100)
+script = ExtResource("4_prop")
+kind = 1
+
+[node name="Bar" type="Area2D" parent="Entities"]
+position = Vector2(-140, 180)
+script = ExtResource("4_prop")
+kind = 13
+
+[node name="Umbrella1" type="Area2D" parent="Entities"]
+position = Vector2(-10, 175)
+script = ExtResource("4_prop")
+kind = 14
+color = Color(0.85, 0.25, 0.25, 1)
+
+[node name="Umbrella2" type="Area2D" parent="Entities"]
+position = Vector2(40, 130)
+script = ExtResource("4_prop")
+kind = 14
+color = Color(0.25, 0.45, 0.85, 1)
+
+[node name="BananaBoat" type="Area2D" parent="Entities"]
+position = Vector2(115, 207)
+script = ExtResource("4_prop")
+kind = 12
+
+[node name="Messias" parent="Entities" instance=ExtResource("5_messias")]
+unique_name_in_owner = true
+
+[node name="Player" parent="Entities" instance=ExtResource("6_player")]
+unique_name_in_owner = true
+position = Vector2(-50, 85)
+
+[node name="Steps" type="Node2D" parent="."]
+
+[node name="Bus" type="Marker2D" parent="Steps"]
+position = Vector2(26, 79)
+script = ExtResource("7_step")
+lines = PackedStringArray("(Seu texto: o encontro no ônibus.)", "Messias: (Sua fala.)")
+
+[node name="Swim" type="Marker2D" parent="Steps"]
+position = Vector2(45, 222)
+script = ExtResource("7_step")
+lines = PackedStringArray("(Seu texto: nadando juntos.)")
+messias_facing = "left"
+wading = true
+
+[node name="BananaBoat" type="Marker2D" parent="Steps"]
+position = Vector2(130, 200)
+script = ExtResource("7_step")
+lines = PackedStringArray("(Seu texto: o passeio de banana boat.)")
+messias_facing = "left"
+wading = true
+
+[node name="Bar" type="Marker2D" parent="Steps"]
+position = Vector2(-170, 197)
+script = ExtResource("7_step")
+lines = PackedStringArray("(Seu texto: a noite no bar.)")
+
+[node name="Kiss" type="Marker2D" parent="Steps"]
+position = Vector2(-60, 232)
+script = ExtResource("7_step")
+lines = PackedStringArray("(Seu texto: o beijo em Itaoca.)")
+kiss = true
+messias_facing = "left"
+
+[node name="Hearts" parent="." instance=ExtResource("8_hearts")]
+unique_name_in_owner = true

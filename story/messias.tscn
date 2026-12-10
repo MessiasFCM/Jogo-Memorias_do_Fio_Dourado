@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://story/story_character.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/messias_frames.tres" id="2_frames"]
+[ext_resource type="PackedScene" path="res://fx/golden_sparks.tscn" id="3_sparks"]
+[ext_resource type="Texture2D" path="res://fx/soft_glow_texture.tres" id="4_glow"]
+
+[node name="Messias" type="Node2D"]
+script = ExtResource("1_script")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -17)
+
+[node name="Water" type="Node2D" parent="."]
+
+[node name="Sparks" parent="." instance=ExtResource("3_sparks")]
+position = Vector2(0, -4)
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(0, -12)
+color = Color(1, 0.8, 0.5, 1)
+energy = 0.7
+texture = ExtResource("4_glow")
+texture_scale = 1.2

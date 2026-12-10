@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RoomData" format=3]
+
+[ext_resource type="Script" path="res://data/room_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = "itaoca"
+title = "Viagem a Itaoca"
+date_text = "22/07/2026"
+scene_path = "res://story/itaoca.tscn"
+is_story = true

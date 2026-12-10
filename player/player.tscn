@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://fx/soft_glow_texture.tres" id="2_glow"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/marcela_frames.tres" id="3_frames"]
+[ext_resource type="Material" path="res://fx/unshaded_material.tres" id="4_unshaded"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 4.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interaction"]
+radius = 18.0
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_script")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("3_frames")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -17)
+
+[node name="Water" type="Node2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_interaction")
+
+[node name="GoldenLight" type="PointLight2D" parent="."]
+position = Vector2(0, -12)
+color = Color(1, 0.8, 0.5, 1)
+energy = 0.8
+texture = ExtResource("2_glow")
+texture_scale = 1.4
+
+[node name="Hint" type="Label" parent="."]
+visible = false
+z_index = 10
+material = ExtResource("4_unshaded")
+offset_left = -50.0
+offset_top = -50.0
+offset_right = 50.0
+offset_bottom = -40.0
+theme_override_colors/font_color = Color(1, 0.827, 0.42, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+text = "[E] Entrar"
+horizontal_alignment = 1
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0

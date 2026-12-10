@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://story/story_chapter.gd" id="1_chapter"]
+[ext_resource type="Environment" path="res://fx/night_environment.tres" id="2_env"]
+[ext_resource type="PackedScene" path="res://fx/night_sky.tscn" id="3_sky"]
+[ext_resource type="Script" path="res://world/iso_room.gd" id="4_iso_room"]
+[ext_resource type="Script" path="res://world/prop.gd" id="5_prop"]
+[ext_resource type="PackedScene" path="res://story/messias.tscn" id="6_messias"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="7_player"]
+[ext_resource type="Script" path="res://story/story_step.gd" id="8_step"]
+[ext_resource type="PackedScene" path="res://fx/hearts.tscn" id="9_hearts"]
+
+[node name="Baccus" type="Node2D"]
+script = ExtResource("1_chapter")
+intro_lines = PackedStringArray("15 de julho de 2023. Uma festa de 15 anos na Baccus.", "(Seu texto: a Marcela chegando na festa.)", "Marcela: (O que ela pensou quando te viu.)", "Dica: ande até o Messias.")
+outro_lines = PackedStringArray("(Seu texto de transição para a viagem a Itaoca.)")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_env")
+
+[node name="NightSky" parent="." instance=ExtResource("3_sky")]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.62, 0.52, 0.8, 1)
+
+[node name="Room" type="Node2D" parent="."]
+script = ExtResource("4_iso_room")
+size = Vector2(256, 256)
+floor_a = Color(0.3, 0.18, 0.36, 1)
+floor_b = Color(0.42, 0.24, 0.46, 1)
+floor_line = Color(0.2, 0.12, 0.26, 1)
+wall_left = Color(0.36, 0.22, 0.38, 1)
+wall_right = Color(0.42, 0.27, 0.45, 1)
+wall_top = Color(0.55, 0.32, 0.5, 1)
+
+[node name="Entities" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="DJ" type="Area2D" parent="Entities"]
+position = Vector2(98, 79)
+script = ExtResource("5_prop")
+kind = 9
+
+[node name="Sign" type="Area2D" parent="Entities"]
+position = Vector2(-60, 60)
+script = ExtResource("5_prop")
+kind = 10
+label = "BACCUS · 15 ANOS"
+
+[node name="Table1" type="Area2D" parent="Entities"]
+position = Vector2(0, 90)
+script = ExtResource("5_prop")
+kind = 7
+color = Color(0.95, 0.92, 0.88, 1)
+
+[node name="Table2" type="Area2D" parent="Entities"]
+position = Vector2(110, 140)
+script = ExtResource("5_prop")
+kind = 7
+color = Color(0.95, 0.75, 0.82, 1)
+
+[node name="Table3" type="Area2D" parent="Entities"]
+position = Vector2(-110, 140)
+script = ExtResource("5_prop")
+kind = 7
+color = Color(0.95, 0.75, 0.82, 1)
+
+[node name="Table4" type="Area2D" parent="Entities"]
+position = Vector2(10, 215)
+script = ExtResource("5_prop")
+kind = 7
+color = Color(0.95, 0.92, 0.88, 1)
+
+[node name="Balloons1" type="Area2D" parent="Entities"]
+position = Vector2(0, 30)
+script = ExtResource("5_prop")
+kind = 8
+
+[node name="Balloons2" type="Area2D" parent="Entities"]
+position = Vector2(170, 110)
+script = ExtResource("5_prop")
+kind = 8
+color = Color(0.4, 0.75, 0.95, 1)
+
+[node name="Balloons3" type="Area2D" parent="Entities"]
+position = Vector2(-170, 110)
+script = ExtResource("5_prop")
+kind = 8
+
+[node name="Messias" parent="Entities" instance=ExtResource("6_messias")]
+unique_name_in_owner = true
+
+[node name="Player" parent="Entities" instance=ExtResource("7_player")]
+unique_name_in_owner = true
+position = Vector2(-150, 160)
+
+[node name="Steps" type="Node2D" parent="."]
+
+[node name="FirstKiss" type="Marker2D" parent="Steps"]
+position = Vector2(60, 170)
+script = ExtResource("8_step")
+lines = PackedStringArray("(Seu texto: o que aconteceu quando vocês se encontraram.)", "Messias: (Sua fala.)", "Marcela: (A fala dela.)", "(O primeiro beijo.)")
+kiss = true
+messias_facing = "left"
+
+[node name="Hearts" parent="." instance=ExtResource("9_hearts")]
+unique_name_in_owner = true

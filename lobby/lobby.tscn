@@ -1,0 +1,190 @@
+[gd_scene format=3]
+
+[ext_resource type="Environment" path="res://fx/night_environment.tres" id="1_env"]
+[ext_resource type="PackedScene" path="res://fx/night_sky.tscn" id="2_sky"]
+[ext_resource type="Script" path="res://world/iso_room.gd" id="3_iso_room"]
+[ext_resource type="PackedScene" path="res://lobby/memory_door.tscn" id="4_door"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="5_player"]
+[ext_resource type="Resource" path="res://data/rooms/amigos.tres" id="6_amigos"]
+[ext_resource type="Resource" path="res://data/rooms/la_grano.tres" id="7_la_grano"]
+[ext_resource type="Resource" path="res://data/rooms/pedido.tres" id="8_pedido"]
+[ext_resource type="Resource" path="res://data/rooms/itaoca_fotos.tres" id="9_itaoca"]
+[ext_resource type="Resource" path="res://data/rooms/futuro.tres" id="10_futuro"]
+[ext_resource type="Script" path="res://world/prop.gd" id="11_prop"]
+[ext_resource type="PackedScene" path="res://lobby/dog.tscn" id="12_dog"]
+[ext_resource type="Texture2D" path="res://assets/sprites/amora.png" id="13_amora"]
+[ext_resource type="Texture2D" path="res://assets/sprites/nala.png" id="14_nala"]
+
+[node name="Lobby" type="Node2D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("1_env")
+
+[node name="NightSky" parent="." instance=ExtResource("2_sky")]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.62, 0.6, 0.84, 1)
+
+[node name="Park" type="Node2D" parent="."]
+script = ExtResource("3_iso_room")
+size = Vector2(384, 384)
+floor_style = 3
+floor_a = Color(0.26, 0.45, 0.27, 1)
+floor_b = Color(0.3, 0.5, 0.3, 1)
+floor_line = Color(0.17, 0.3, 0.18, 1)
+walls = false
+
+[node name="Entities" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Amigos" parent="Entities" instance=ExtResource("4_door")]
+position = Vector2(-20, 100)
+room_data = ExtResource("6_amigos")
+
+[node name="LaGrano" parent="Entities" instance=ExtResource("4_door")]
+position = Vector2(110, 115)
+room_data = ExtResource("7_la_grano")
+roof_color = Color(0.2, 0.45, 0.47, 1)
+
+[node name="Pedido" parent="Entities" instance=ExtResource("4_door")]
+position = Vector2(180, 180)
+room_data = ExtResource("8_pedido")
+roof_color = Color(0.45, 0.3, 0.6, 1)
+
+[node name="ItaocaFotos" parent="Entities" instance=ExtResource("4_door")]
+position = Vector2(100, 250)
+room_data = ExtResource("9_itaoca")
+roof_color = Color(0.75, 0.45, 0.2, 1)
+
+[node name="Futuro" parent="Entities" instance=ExtResource("4_door")]
+position = Vector2(-50, 275)
+room_data = ExtResource("10_futuro")
+roof_color = Color(0.25, 0.35, 0.65, 1)
+
+[node name="Sign" type="Area2D" parent="Entities"]
+position = Vector2(40, 150)
+script = ExtResource("11_prop")
+kind = 10
+label = "PARQUE DAS MEMÓRIAS"
+
+[node name="Tree1" type="Area2D" parent="Entities"]
+position = Vector2(-20, 30)
+script = ExtResource("11_prop")
+
+[node name="Tree2" type="Area2D" parent="Entities"]
+position = Vector2(-290, 185)
+script = ExtResource("11_prop")
+
+[node name="Tree3" type="Area2D" parent="Entities"]
+position = Vector2(320, 190)
+script = ExtResource("11_prop")
+
+[node name="Tree4" type="Area2D" parent="Entities"]
+position = Vector2(20, 350)
+script = ExtResource("11_prop")
+
+[node name="Tree5" type="Area2D" parent="Entities"]
+position = Vector2(-170, 115)
+script = ExtResource("11_prop")
+
+[node name="Tree6" type="Area2D" parent="Entities"]
+position = Vector2(180, 110)
+script = ExtResource("11_prop")
+
+[node name="Tree7" type="Area2D" parent="Entities"]
+position = Vector2(220, 260)
+script = ExtResource("11_prop")
+
+[node name="Tree8" type="Area2D" parent="Entities"]
+position = Vector2(-240, 250)
+script = ExtResource("11_prop")
+
+[node name="Lamp1" type="Area2D" parent="Entities"]
+position = Vector2(0, 140)
+script = ExtResource("11_prop")
+kind = 2
+
+[node name="Lamp2" type="Area2D" parent="Entities"]
+position = Vector2(90, 185)
+script = ExtResource("11_prop")
+kind = 2
+
+[node name="Lamp3" type="Area2D" parent="Entities"]
+position = Vector2(0, 240)
+script = ExtResource("11_prop")
+kind = 2
+
+[node name="Lamp4" type="Area2D" parent="Entities"]
+position = Vector2(-100, 190)
+script = ExtResource("11_prop")
+kind = 2
+
+[node name="Bench" type="Area2D" parent="Entities"]
+position = Vector2(-40, 225)
+script = ExtResource("11_prop")
+kind = 3
+
+[node name="Flowers1" type="Area2D" parent="Entities"]
+position = Vector2(-70, 145)
+script = ExtResource("11_prop")
+kind = 4
+
+[node name="Flowers2" type="Area2D" parent="Entities"]
+position = Vector2(90, 215)
+script = ExtResource("11_prop")
+kind = 4
+color = Color(1, 0.83, 0.42, 1)
+
+[node name="Flowers3" type="Area2D" parent="Entities"]
+position = Vector2(-100, 230)
+script = ExtResource("11_prop")
+kind = 4
+color = Color(0.7, 0.55, 0.9, 1)
+
+[node name="Flowers4" type="Area2D" parent="Entities"]
+position = Vector2(60, 290)
+script = ExtResource("11_prop")
+kind = 4
+
+[node name="Bush1" type="Area2D" parent="Entities"]
+position = Vector2(0, 60)
+script = ExtResource("11_prop")
+kind = 5
+
+[node name="Bush2" type="Area2D" parent="Entities"]
+position = Vector2(200, 220)
+script = ExtResource("11_prop")
+kind = 5
+color = Color(1, 0.83, 0.42, 1)
+
+[node name="JaneCouch" type="Area2D" parent="Entities"]
+position = Vector2(-220, 180)
+script = ExtResource("11_prop")
+kind = 6
+lines = PackedStringArray("Um sofá de couro marrom e uma xícara de chá ainda quente...", "Parece o lugar preferido de um certo consultor do CBI.", "Ele deve ter saído só pra observar alguém. Ele sempre observa.")
+
+[node name="Amora" parent="Entities" instance=ExtResource("12_dog")]
+position = Vector2(-150, 200)
+bounds = Rect2(90, 170, 100, 100)
+sheet = ExtResource("13_amora")
+lines = PackedStringArray("Amora: Au au!", "A Amora abana o rabo e pede mais carinho.")
+
+[node name="Nala" parent="Entities" instance=ExtResource("12_dog")]
+position = Vector2(-120, 170)
+bounds = Rect2(90, 170, 100, 100)
+sheet = ExtResource("14_nala")
+lines = PackedStringArray("Nala: Au!", "A Nala deita de barriga pra cima pedindo carinho.")
+
+[node name="Player" parent="Entities" instance=ExtResource("5_player")]
+position = Vector2(0, 190)
+
+[node name="Hud" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="MenuHint" type="Label" parent="Hud"]
+offset_left = 6.0
+offset_top = 256.0
+offset_right = 160.0
+offset_bottom = 266.0
+theme_override_colors/font_color = Color(0.663, 0.608, 0.769, 1)
+text = "Esc: menu"

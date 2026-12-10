@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/fx/lantern.png" id="1_lantern"]
+
+[sub_resource type="Gradient" id="Gradient_alpha"]
+offsets = PackedFloat32Array(0, 0.1, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.85, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_alpha"]
+gradient = SubResource("Gradient_alpha")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lanterns"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(260, 8, 1)
+direction = Vector3(0, -1, 0)
+spread = 4.0
+initial_velocity_min = 7.0
+initial_velocity_max = 13.0
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_alpha")
+
+[node name="FloatingLanterns" type="GPUParticles2D"]
+amount = 28
+process_material = SubResource("ParticleProcessMaterial_lanterns")
+texture = ExtResource("1_lantern")
+lifetime = 30.0
+preprocess = 30.0
+visibility_rect = Rect2(-280, -320, 560, 340)

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MemoryItemData" format=3]
+
+[ext_resource type="Script" path="res://data/memory_item_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+title = "Itaoca"
+date_text = "22/07/2026"
+pages = PackedStringArray("(Texto desta memória: me manda que eu coloco aqui.)", "(Pode ter quantas páginas quiser.)")
+is_required = true
